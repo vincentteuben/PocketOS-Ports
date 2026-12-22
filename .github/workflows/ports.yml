@@ -1,0 +1,18 @@
+name: Ports
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh build.sh fast
+  terminal:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target: [ascii-mono, ascii-color]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh build.sh ${{ matrix.target }} --smoke

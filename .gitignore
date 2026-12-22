@@ -1,0 +1,4 @@
+/build/
+/.deps/
+/ports/rv32-budget/build/
+__pycache__/
